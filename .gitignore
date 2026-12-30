@@ -1,0 +1,13 @@
+# Maven build output
+target/
+*.class
+
+# Local SQLite database (contains user accounts — never commit)
+data/
+*.db
+
+# IDE / OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
