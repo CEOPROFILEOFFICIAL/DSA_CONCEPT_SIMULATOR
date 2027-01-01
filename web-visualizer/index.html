@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Concept Simulator — Sorting Visualiser</title>
+  <meta name="description" content="Watch Bubble, Selection, Insertion, Merge and Quick Sort think, step by step, in your browser. The web edition of the DSA Concept Simulator by Chaudhary Muhammad Ahmad." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">DSA Concept Simulator · Web Edition</p>
+    <h1>Don't just read algorithms.<br />Watch them think.</h1>
+    <p class="sub">Pick a sorting algorithm, press play, and see every comparison and swap
+      explained in plain words. No install, nothing to sign up for — it all runs in your browser.</p>
+  </header>
+
+  <main class="card">
+    <div class="controls" role="group" aria-label="Visualiser controls">
+      <label>
+        Algorithm
+        <select id="algorithm" aria-label="Choose a sorting algorithm"></select>
+      </label>
+      <label>
+        Bars
+        <input id="size" type="range" min="6" max="28" value="14" aria-label="Number of bars" />
+      </label>
+      <label>
+        Speed
+        <input id="speed" type="range" min="1" max="10" value="5" aria-label="Animation speed" />
+      </label>
+    </div>
+
+    <div id="bars" class="bars" aria-label="Bars being sorted"></div>
+
+    <p id="note" class="note" aria-live="polite">Press play to start.</p>
+
+    <div class="buttons">
+      <button id="play" class="primary" type="button">▶ Play</button>
+      <button id="step" type="button">Step →</button>
+      <button id="shuffle" type="button">🔀 New bars</button>
+      <button id="reset" type="button">↺ Reset</button>
+    </div>
+
+    <div class="stats">
+      <div><span id="stat-step">0 / 0</span><small>step</small></div>
+      <div><span id="stat-compare">0</span><small>comparisons</small></div>
+      <div><span id="stat-swap">0</span><small>swaps / moves</small></div>
+    </div>
+
+    <section class="info" aria-label="About this algorithm">
+      <h2 id="info-name">Bubble Sort</h2>
+      <ul>
+        <li><strong>Time:</strong> <span id="info-time"></span></li>
+        <li><strong>Extra memory:</strong> <span id="info-space"></span></li>
+        <li><strong>Good for:</strong> <span id="info-best"></span></li>
+      </ul>
+      <p class="legend">
+        <span class="dot compare"></span> comparing
+        <span class="dot swap"></span> swapping
+        <span class="dot sorted"></span> in final place
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Web edition of the <a href="https://github.com/CEOPROFILEOFFICIAL/DSA_CONCEPT_SIMULATOR">DSA Concept Simulator</a>
+      desktop app (Java) — sorting, searching, BST, graphs, hashing, races and challenges.</p>
+    <p>Built by <a href="https://cmaworld.vercel.app">Chaudhary Muhammad Ahmad</a> ·
+      <a href="https://github.com/CEOPROFILEOFFICIAL">GitHub</a></p>
+  </footer>
+
+  <script src="algorithms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
