@@ -25,7 +25,7 @@
 
 <div align="center">
 
-### 🌐 Try the Sorting Visualiser in your browser — no install needed
+### 🌐 Try the Sorting & Searching Visualiser in your browser — no install needed
 
 **[▶ Live demo: dsa-concept-simulator.vercel.app](https://dsa-concept-simulator.vercel.app)**
 
@@ -56,7 +56,7 @@ with its own login system and progress-friendly design.
 | Module | What you can do |
 |---|---|
 | 📊 **Sorting Visualiser** | Bubble, Selection, Insertion, Merge & Quick Sort animated step-by-step with narration |
-| 🌐 **Web Sorting Visualiser** | The same five sorts in your browser at [dsa-concept-simulator.vercel.app](https://dsa-concept-simulator.vercel.app) — play, pause, step, shuffle |
+| 🌐 **Web Sorting & Searching Visualiser** | The five sorts plus Linear & Binary Search in your browser at [dsa-concept-simulator.vercel.app](https://dsa-concept-simulator.vercel.app) — play, pause, step, shuffle, pick a target |
 | 🔍 **Searching Lab** | Linear vs. Binary Search, with a dedicated comparison panel |
 | 🌳 **BST Explorer** | Insert, search and traverse a Binary Search Tree visually |
 | 🕸️ **Graph Algorithms** | Dijkstra's shortest path, Prim's & Kruskal's Minimum Spanning Trees, plus an MST comparison panel |
@@ -119,7 +119,7 @@ mvn compile
 mvn exec:java
 ```
 
-> 🌐 **Just want to see sorting in action?** Open the [live web visualiser](https://dsa-concept-simulator.vercel.app) — nothing to install.
+> 🌐 **Just want to see sorting & searching in action?** Open the [live web visualiser](https://dsa-concept-simulator.vercel.app) — nothing to install.
 >
 > 💡 **Using NetBeans?** Just open the project folder and press **Run** — the main class
 > (`com.mycompany.dsa_concept_simulator.DSA_Concept_Simulator`) is already configured.
@@ -133,7 +133,7 @@ mvn exec:java
 
 ```text
 DSA_CONCEPT_SIMULATOR/
-├── web-visualizer/                      # Browser sorting visualiser (live on Vercel)
+├── web-visualizer/                      # Browser sorting & searching visualiser (live on Vercel)
 ├── pom.xml                              # Maven build (Java 21, SQLite JDBC)
 ├── nb-configuration.xml                 # NetBeans project config
 ├── nbactions.xml                        # NetBeans run actions

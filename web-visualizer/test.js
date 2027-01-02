@@ -41,3 +41,38 @@ for (const [key, algo] of Object.entries(ALGORITHMS)) {
 }
 
 console.log("All tests passed.");
+
+/* ---- Searching: Linear & Binary ---- */
+const { SEARCH_ALGORITHMS } = require("./algorithms.js");
+const searchCases = [
+  { input: [], target: 5 },
+  { input: [42], target: 42 },
+  { input: [42], target: 7 },
+  { input: [5, 4, 3, 2, 1], target: 1 },
+  { input: [5, 4, 3, 2, 1], target: 99 },
+  { input: [7, 3, 7, 1, 9, 3, 5], target: 7 },
+  { input: [88, 12, 45, 3, 67, 29, 91, 54, 20, 73], target: 29 },
+  { input: [88, 12, 45, 3, 67, 29, 91, 54, 20, 73], target: 100 },
+];
+for (const [key, algo] of Object.entries(SEARCH_ALGORITHMS)) {
+  for (const { input, target } of searchCases) {
+    const frames = algo.run(input, target);
+    assert.ok(frames.length >= 1, `${key}: should produce frames`);
+    const last = frames[frames.length - 1];
+    if (input.includes(target)) {
+      assert.ok(last.found >= 0, `${key}: must find ${target} in [${input}]`);
+      assert.strictEqual(last.values[last.found], target, `${key}: found bar must equal target`);
+    } else {
+      assert.strictEqual(last.found, -1, `${key}: must report ${target} missing from [${input}]`);
+    }
+    if (key === "binary") {
+      assert.ok(isSorted(last.values), "binary: bars must be sorted first");
+      const checks = frames.filter((f) => f.compare.length === 1).length;
+      const limit = input.length ? Math.floor(Math.log2(input.length)) + 1 : 0;
+      assert.ok(checks <= limit, `binary: ${checks} checks must be <= ${limit} for n=${input.length}`);
+    }
+    for (const f of frames) assert.strictEqual(typeof f.note, "string", `${key}: every frame explains itself`);
+  }
+  console.log(`ok - ${algo.name}`);
+}
+console.log("All searching tests passed.");

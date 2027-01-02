@@ -1,6 +1,6 @@
 /*
  * DSA Concept Simulator — Web Visualiser
- * Pure sorting-step generators. Each function takes an array of numbers and
+ * Pure sorting- and searching-step generators. Each function takes an array of numbers and
  * returns a list of "frames" the UI can play back:
  *   { values, compare: [i, j], swap: [i, j] | null, sorted: [indexes], note }
  * Keeping this logic free of DOM code means it can be unit-tested in Node
@@ -9,14 +9,16 @@
 (function (global) {
   "use strict";
 
-  function frame(values, compare, swap, sorted, note) {
-    return {
+  function frame(values, compare, swap, sorted, note, extra) {
+    return Object.assign({
       values: values.slice(),
       compare: compare || [],
       swap: swap || null,
       sorted: (sorted || []).slice(),
+      eliminated: [],
+      found: -1,
       note: note || "",
-    };
+    }, extra || {});
   }
 
   function bubbleSort(input) {
@@ -156,11 +158,75 @@
     quick: { name: "Quick Sort", time: "O(n log n) average", space: "O(log n)", bestFor: "General-purpose fast sorting", run: quickSort },
   };
 
+
+  /* ---------------- Searching ----------------
+   * Same frame format, plus `eliminated` (bars ruled out) and `found`
+   * (index of the target, or -1). `compare` holds the bar being checked.
+   */
+  function linearSearch(input, target) {
+    const a = input.slice();
+    const frames = [frame(a, [], null, [], `Linear Search: check every value from the left until we find ${target}.`)];
+    for (let i = 0; i < a.length; i++) {
+      frames.push(frame(a, [i], null, [], `Check position ${i + 1}: is ${a[i]} equal to ${target}?`,
+        { eliminated: range(i) }));
+      if (a[i] === target) {
+        frames.push(frame(a, [], null, [], `Found ${target} at position ${i + 1} after ${i + 1} check${i ? "s" : ""}.`,
+          { eliminated: range(i), found: i }));
+        return frames;
+      }
+    }
+    frames.push(frame(a, [], null, [], `${target} is not in the list — every value was checked.`,
+      { eliminated: range(a.length) }));
+    return frames;
+  }
+
+  function binarySearch(input, target) {
+    // Binary Search only works on sorted data, so sort a copy first and say so.
+    const a = input.slice().sort((x, y) => x - y);
+    const frames = [frame(a, [], null, [],
+      `Binary Search needs a sorted list, so the bars are sorted first. Now hunt for ${target} by halving the search area.`)];
+    let lo = 0, hi = a.length - 1, checks = 0;
+    const outside = () => a.map((_, i) => i).filter((i) => i < lo || i > hi);
+    while (lo <= hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      checks++;
+      frames.push(frame(a, [mid], null, [],
+        `Middle of positions ${lo + 1}–${hi + 1} is position ${mid + 1}: is ${a[mid]} equal to ${target}?`,
+        { eliminated: outside() }));
+      if (a[mid] === target) {
+        frames.push(frame(a, [], null, [],
+          `Found ${target} at position ${mid + 1} in only ${checks} check${checks > 1 ? "s" : ""} — halving is powerful.`,
+          { eliminated: outside(), found: mid }));
+        return frames;
+      }
+      if (a[mid] < target) {
+        frames.push(frame(a, [], null, [],
+          `${a[mid]} is too small, so ${target} can only be in the right half. Throw the left half away.`,
+          { eliminated: a.map((_, i) => i).filter((i) => i <= mid || i > hi) }));
+        lo = mid + 1;
+      } else {
+        frames.push(frame(a, [], null, [],
+          `${a[mid]} is too big, so ${target} can only be in the left half. Throw the right half away.`,
+          { eliminated: a.map((_, i) => i).filter((i) => i < lo || i >= mid) }));
+        hi = mid - 1;
+      }
+    }
+    frames.push(frame(a, [], null, [],
+      `The search area is empty, so ${target} is not in the list. Only ${checks} checks were needed to be sure.`,
+      { eliminated: range(a.length) }));
+    return frames;
+  }
+
+  const SEARCH_ALGORITHMS = {
+    linear: { name: "Linear Search", time: "O(n)", space: "O(1)", bestFor: "Small or unsorted lists — simple and always works", run: linearSearch },
+    binary: { name: "Binary Search", time: "O(log n)", space: "O(1)", bestFor: "Large sorted lists — halves the search area every check", run: binarySearch },
+  };
+
   function isSorted(values) {
     return values.every((v, i) => i === 0 || values[i - 1] <= v);
   }
 
-  const api = { ALGORITHMS, bubbleSort, selectionSort, insertionSort, mergeSort, quickSort, isSorted };
+  const api = { ALGORITHMS, SEARCH_ALGORITHMS, bubbleSort, selectionSort, insertionSort, mergeSort, quickSort, linearSearch, binarySearch, isSorted };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.DsaAlgorithms = api;
 })(typeof window !== "undefined" ? window : globalThis);
